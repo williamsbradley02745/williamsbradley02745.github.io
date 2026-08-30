@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一个人偷偷看的视频B站</title>
+    <meta name="description" content="小视频抖音平台汇聚海量短视频内容，提供热门视频推荐、创意拍摄技巧与实用剪辑教程。无论是搞笑段子、生活记录还是才艺展示，这里都有精彩内容等你发现。立即浏览热门视频，获取创作灵感，开启你的短视频之旅，记录美好生活每一天！">
+    <meta name="keywords" content="小视频抖音,抖音短视频,热门视频,短视频创作,视频剪辑教程,搞笑视频,才艺展示">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <style>
+        /* ===== CSS Variables & Reset ===== */
+        :root {
+            --brand: #4F6DF5;
+            --brand-light: #7C9BF5;
+            --brand-deep: #3B55D9;
+            --brand-gradient: linear-gradient(135deg, #4F6DF5 0%, #9B6BFF 100%);
+            --bg-body: linear-gradient(135deg, #f0f2ff 0%, #e8ecff 40%, #fdf0ff 100%);
+            --text-primary: #1a1a2e;
+            --text-secondary: #6b7280;
+            --text-light: #9ca3af;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(255, 255, 255, 0.4);
+            --shadow: 0 8px 30px rgba(79, 109, 245, 0.12);
+            --shadow-hover: 0 16px 40px rgba(79, 109, 245, 0.2);
+            --radius-btn: 70px;
+            --radius-card: 24px;
+            --nav-h: 64px;
+            --font-size: 16px;
+            --line-height: 1.9;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            font-size: var(--font-size);
+            line-height: var(--line-height);
+            background: var(--bg-body);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            animation: fadeIn 0.8s ease;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul,
+        ol {
+            list-style: none;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        @keyframes rotateSlow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                opacity: 0.4;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.05);
+            }
+        }
+        /* ===== Scroll Progress Bar ===== */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: var(--brand-gradient);
+            z-index: 10000;
+            border-radius: 0 2px 2px 0;
+        }
+        /* ===== Navigation ===== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-h);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            z-index: 999;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: var(--nav-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: var(--brand-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+        }
+        .logo-name {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--text-primary);
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-menu a {
+            font-size: 15px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-menu a:hover {
+            color: var(--brand);
+        }
+        /* ===== Hero Banner ===== */
+        .hero {
+            position: relative;
+            height: 65vh;
+            min-height: 600px;
+            background: var(--brand-gradient);
+            overflow: hidden;
+            padding-top: var(--nav-h);
+            display: flex;
+            align-items: center;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: pulseGlow 6s ease infinite;
+        }
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -30%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            animation: pulseGlow 8s ease infinite;
+        }
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        .hero-left {
+            flex: 1;
+            max-width: 560px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--brand-deep);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+        }
+        .hero-badge .arrow {
+            font-size: 18px;
+            line-height: 1;
+            transition: transform 0.3s;
+        }
+        .hero-badge:hover .arrow {
+            transform: translateX(4px);
+        }
+        .hero-title {
+            font-size: 46px;
+            line-height: 1.2;
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+        .hero-subtitle {
+            font-size: 16px;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 24px;
+            max-width: 460px;
+        }
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+        .hero-tags span {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: var(--brand-deep);
+            padding: 12px 28px;
+            border-radius: var(--radius-btn);
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: var(--radius-btn);
+            font-weight: 600;
+            font-size: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        /* Hero Window */
+        .hero-right {
+            flex: 1;
+            max-width: 520px;
+            display: flex;
+            justify-content: center;
+        }
+        .hero-window {
+            width: 100%;
+            max-width: 500px;
+            background: #1a1a2e;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transform: translateY(0);
+            transition: transform 0.4s ease;
+        }
+        .hero-window:hover {
+            transform: translateY(-6px);
+        }
+        .window-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .window-header span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .window-header span:nth-child(1) {
+            background: #ff5f57;
+        }
+        .window-header span:nth-child(2) {
+            background: #febc2e;
+        }
+        .window-header span:nth-child(3) {
+            background: #28c840;
+        }
+        .window-body {
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+            background: linear-gradient(135deg, rgba(79, 109, 245, 0.1), rgba(155, 107, 255, 0.05));
+        }
+        .window-sidebar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            width: 70px;
+            flex-shrink: 0;
+        }
+        .window-sidebar .app-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--brand-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+        }
+        .window-sidebar .app-name {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 11px;
+            text-align: center;
+            line-height: 1.3;
+            word-break: break-all;
+        }
+        .window-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gauge {
+            width: 120px;
+            height: 120px;
+        }
+        .gauge circle:first-of-type {
+            stroke: rgba(255, 255, 255, 0.15);
+            stroke-width: 8;
+            fill: none;
+        }
+        .gauge circle:nth-of-type(2) {
+            stroke: var(--brand-light);
+            stroke-width: 8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-dasharray: 251.2;
+            stroke-dashoffset: 50.24;
+            transition: stroke-dashoffset 1s;
+        }
+        .gauge text {
+            fill: #fff;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .window-stats {
+            width: 100px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .window-stats .stat-item {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+        }
+        .window-stats .stat-label {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 10px;
+            display: block;
+        }
+        .window-stats .stat-value {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        /* Floating particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .particles span {
+            position: absolute;
+            display: block;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: float 6s infinite ease-in-out;
+        }
+        /* ===== Section Global Styles ===== */
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+        .section-header .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-top: 12px;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* ===== Core Advantages ===== */
+        .advantage-section {
+            background: var(--bg-body);
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .advantage-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-btn);
+            padding: 36px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow);
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--brand-light);
+        }
+        .advantage-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: var(--brand-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 26px;
+        }
+        .advantage-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: #fff;
+        }
+        .advantage-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+        .advantage-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        /* ===== Video Section ===== */
+        .video-section {
+            background: #f7f8ff;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .video-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--brand-light);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .video-thumbnail .tag-category {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            z-index: 2;
+        }
+        .play-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            z-index: 2;
+            cursor: pointer;
+        }
+        .play-btn::before {
+            content: "";
+            border-left: 14px solid var(--brand);
+            border-top: 9px solid transparent;
+            border-bottom: 9px solid transparent;
+            margin-left: 4px;
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            z-index: 2;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 8px;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+        .video-meta span::before {
+            content: "▶";
+            margin-right: 4px;
+            font-size: 11px;
+            color: var(--brand);
+        }
+        .video-meta span:nth-child(2)::before {
+            content: "❤";
+            color: #ff6b6b;
+        }
+        .video-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .video-tags .tag {
+            background: #f0f2f7;
+            color: var(--text-secondary);
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+        .video-tags .tag-video {
+            background: var(--brand);
+            color: #fff;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+        /* ===== News Section ===== */
+        .news-section {
+            background: var(--bg-body);
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-card);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            min-height: 240px;
+            transition: all 0.4s;
+            box-shadow: var(--shadow);
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--brand-light);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--brand);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--text-primary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 50px;
+            margin-bottom: 10px;
+        }
+        .news-excerpt {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+        .news-link {
+            margin-top: auto;
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .news-link:hover {
+            color: var(--brand);
+        }
+        .section-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--brand-gradient);
+            border-radius: 4px;
+            margin: 20px auto 40px;
+        }
+        /* ===== FAQ Section ===== */
+        .faq-section {
+            background: #f7f8ff;
+        }
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .faq-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+        .faq-card:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: var(--brand-light);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 24px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .faq-question .faq-icon {
+            flex-shrink: 0;
+            color: var(--brand);
+            font-size: 18px;
+            width: 28px;
+            text-align: center;
+        }
+        .faq-question .faq-q {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--brand-deep);
+            flex: 1;
+        }
+        .faq-question .faq-arrow {
+            font-size: 18px;
+            color: var(--text-light);
+            transition: transform 0.3s;
+        }
+        .faq-card.active .faq-arrow {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+        }
+        .faq-card.active .faq-answer {
+            padding: 0 24px 20px;
+            max-height: 1000px;
+        }
+        .faq-answer ul {
+            padding-left: 0;
+        }
+        .faq-answer li {
+            position: relative;
+            padding-left: 16px;
+            margin-bottom: 8px;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+        .faq-answer li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--brand);
+        }
+        /* ===== Comment Section ===== */
+        .comment-section {
+            background: var(--bg-body);
+        }
+        .comment-wrapper {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        .comment-form-card {
+            flex: 0 0 360px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-card);
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+        .comment-form-card input,
+        .comment-form-card textarea {
+            width: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-family: inherit;
+            margin-bottom: 16px;
+            background: #fff;
+            transition: border 0.3s;
+            outline: none;
+            resize: none;
+        }
+        .comment-form-card input:focus,
+        .comment-form-card textarea:focus {
+            border-color: var(--brand);
+        }
+        .comment-form-card textarea {
+            height: 120px;
+        }
+        .comment-submit {
+            background: var(--brand-gradient);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+        .comment-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 109, 245, 0.3);
+        }
+        .comment-list-wrapper {
+            flex: 1;
+            max-height: 560px;
+            overflow-y: auto;
+            padding-right: 12px;
+        }
+        .comment-list-wrapper::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list-wrapper::-webkit-scrollbar-thumb {
+            background: var(--brand-light);
+            border-radius: 6px;
+        }
+        .comment-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-card);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s;
+        }
+        .comment-card:hover {
+            box-shadow: var(--shadow);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .comment-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--brand-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .comment-user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .comment-tag {
+            display: inline-block;
+            background: rgba(79, 109, 245, 0.1);
+            color: var(--brand);
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        .comment-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        .comment-actions {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .comment-actions .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .comment-actions .action-btn:hover {
+            color: var(--brand);
+        }
+        .comment-load-more {
+            text-align: center;
+            padding: 12px 0;
+            font-size: 13px;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+        /* ===== Footer ===== */
+        .site-footer {
+            background: #1a1a2e;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+        .site-footer .footer-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .site-footer a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .site-footer .footer-brand {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+        /* ===== Responsive ===== */
+        @media (max-width: 1024px) {
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+                padding-top: 20px;
+            }
+            .hero {
+                height: auto;
+                min-height: 100vh;
+                padding-bottom: 40px;
+            }
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-tags {
+                justify-content: center;
+            }
+            .hero-right {
+                max-width: 100%;
+            }
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-wrapper {
+                flex-direction: column;
+            }
+            .comment-form-card {
+                flex: 1;
+                width: 100%;
+            }
+        }
+        @media (max-width: 640px) {
+            .nav-menu {
+                display: none;
+            }
+            .hero-title {
+                font-size: 30px;
+            }
+            .hero-window {
+                max-width: 360px;
+            }
+            .window-body {
+                padding: 14px;
+                gap: 10px;
+            }
+            .window-sidebar {
+                width: 50px;
+            }
+            .window-stats {
+                display: none;
+            }
+            .gauge {
+                width: 90px;
+                height: 90px;
+            }
+            .advantage-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-header h2 {
+                font-size: 26px;
+            }
+            .container {
+                padding: 0 16px;
+            }
+            .faq-question .faq-q {
+                font-size: 15px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-badge {
+                font-size: 12px;
+                padding: 4px 12px;
+            }
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-secondary {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            .comment-form-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 滚动进度条 -->
+    <div id="scroll-progress"></div>
+    <!-- ===== 固定导航栏 ===== -->
+    <header class="site-header" role="banner">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" aria-label="小视频抖音首页">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" role="img">
+                        <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/>
+                    </svg>
+                </span>
+                <span class="logo-name">小视频抖音</span>
+            </a>
+            <nav class="nav-menu" aria-label="主导航">
+                <a href="#section-advantage">平台优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">热门问答</a>
+                <a href="#section-comment">用户评论</a>
+            </nav>
+        </div>
+    </header>
+    <!-- ===== 首屏Banner ===== -->
+    <section class="hero" aria-label="首屏展示区">
+        <div class="particles" aria-hidden="true">
+            <span style="top:20%;left:10%;width:4px;height:4px;animation-delay:0s;"></span>
+            <span style="top:60%;left:80%;width:3px;height:3px;animation-delay:0.5s;"></span>
+            <span style="top:30%;right:30%;width:5px;height:5px;animation-delay:1s;"></span>
+            <span style="top:70%;right:10%;width:4px;height:4px;animation-delay:1.5s;"></span>
+        </div>
+        <div class="hero-container">
+            <div class="hero-left">
+                <span class="hero-badge">🔥 抖音短视频新潮流 <span class="arrow">→</span></span>
+                <h1 class="hero-title">小视频抖音<br>记录美好生活</h1>
+                <p class="hero-subtitle">发现精彩短视频，分享生活每一个瞬间。这里有海量创作者、实时的热门视频和用心的创作工具，助你轻松成为短视频达人。</p>
+                <div class="hero-tags">
+                    <span>直播</span>
+                    <span>短视频</span>
+                    <span>社交</span>
+                    <span>音乐</span>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">🚀 开始创作</a>
+                    <a href="#" class="btn-secondary">▶ 浏览视频</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-window">
+                    <div class="window-header">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="window-body">
+                        <div class="window-sidebar">
+                            <div class="app-icon">▶</div>
+                            <span class="app-name">小视频<br>抖音</span>
+                        </div>
+                        <div class="window-main">
+                            <svg viewBox="0 0 100 100" class="gauge" role="img" aria-label="实时热度仪表盘">
+                                <circle cx="50" cy="50" r="40"></circle>
+                                <circle cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="50.24"></circle>
+                                <text x="50" y="55" text-anchor="middle">80%</text>
+                            </svg>
+                        </div>
+                        <div class="window-stats">
+                            <div class="stat-item"><span class="stat-label">视频总数</span><span class="stat-value">2.8亿</span></div>
+                            <div class="stat-item"><span class="stat-label">日活用户</span><span class="stat-value">1.2亿</span></div>
+                            <div class="stat-item"><span class="stat-label">实时热度</span><span class="stat-value">98.6</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 核心优势 ===== -->
+    <section id="section-advantage" class="section advantage-section" aria-label="平台核心优势">
+        <div class="container">
+            <div class="section-header">
+                <h2>为什么选择小视频抖音</h2>
+                <p class="section-subtitle">从推荐算法到创作工具，每一个细节都为您精心打磨</p>
+            </div>
+            <div class="advantage-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                    </div>
+                    <h3>智能推荐</h3>
+                    <p>AI算法深度理解你的偏好，为你精准推送每一次刷到。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.5 8.5l-6 6-3-3 1.5-1.5 1.5 1.5 4.5-4.5 1.5 1.5z"/></svg>
+                    </div>
+                    <h3>高清画质</h3>
+                    <p>超清视频体验，还原每一个真实细节，观看更舒适。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm0 16H5V5h14v14zM8 12h8v2H8v-2zm2-4h4v2h-4V8z"/></svg>
+                    </div>
+                    <h3>创作工具</h3>
+                    <p>丰富的剪辑特效、滤镜美颜，零基础也能快速出片。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M16 13h-4v4h-2v-4H6v-2h4V7h2v4h4v2zm5-6h-5V2h-2v5H8V2H6v5H1v2h5v5H1v2h5v5h2v-5h5v5h2v-5h5v-2h-5V9h5V7z"/></svg>
+                    </div>
+                    <h3>社交互动</h3>
+                    <p>海量用户互动，点赞评论弹幕，与创作者零距离交流。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg>
+                    </div>
+                    <h3>海量音乐库</h3>
+                    <p>丰富正版音乐素材库，热门BGM一键使用，打造短视频神作。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 00-9 9H1l4 4 4-4H6a7 7 0 117 7v2a9 9 0 000-18zm1 12h-2v-2h2v2zm0-4h-2V7h2v4z"/></svg>
+                    </div>
+                    <h3>实时热点</h3>
+                    <p>热门榜单实时更新，紧跟社会潮流，内容永不落伍。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 精选视频 ===== -->
+    <section id="section-video" class="section video-section" aria-label="精选视频">
+        <div class="container">
+            <div class="section-header">
+                <h2><span style="color:var(--brand);">精选视频</span> 每日更新</h2>
+                <p class="section-subtitle">为你挑选当下最火、最精彩的短视频内容</p>
+            </div>
+            <div class="video-grid">
+                <!-- 视频卡片 1 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#1a1a2e,#00337c);">
+                        <span class="tag-category">🗺 航拍</span>
+                        <div class="play-btn"></div>
+                        <span class="video-duration">2:30</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">城市夜景航拍·俯瞰璀璨都市</h3>
+                        <p class="video-desc">用无人机视角看城市，霓虹灯海与星河相映，每一帧都是壁纸级画面。</p>
+                        <div class="video-meta">
+                            <span>12.8万播放</span>
+                            <span>1.2万点赞</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">热门</span>
+                            <span class="tag">航拍</span>
+                            <span class="tag">城市</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片 2 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#ff6b35,#c70039);">
+                        <span class="tag-category">🍳 美食</span>
+                        <div class="play-btn"></div>
+                        <span class="video-duration">3:15</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">3分钟学会自制街头小吃</h3>
+                        <p class="video-desc">简单易学的街头小吃制作方法，在家也能品尝地道夜市味道。</p>
+                        <div class="video-meta">
+                            <span>8.5万播放</span>
+                            <span>6540点赞</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">教程</span>
+                            <span class="tag">美食</span>
+                            <span class="tag">家常菜</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片 3 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#f8b500,#fce38a);">
+                        <span class="tag-category">🐱 萌宠</span>
+                        <div class="play-btn"></div>
+                        <span class="video-duration">1:20</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">治愈系萌宠日常·猫咪の生活</h3>
+                        <p class="video-desc">软糯猫咪的日常，从起床到入睡，每个细节都让人心都化了。</p>
+                        <div class="video-meta">
+                            <span>20.3万播放</span>
+                            <span>1.8万点赞</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">治愈</span>
+                            <span class="tag">萌宠</span>
+                            <span class="tag">猫咪</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片 4 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#11998e,#38ef7d);">
+                        <span class="tag-category">💪 健身</span>
+                        <div class="play-btn"></div>
+                        <span class="video-duration">4:10</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">居家健身训练营·零基础系列</h3>
+                        <p class="video-desc">无需器械，每天10分钟，跟着教练一起轻松练出好身材。</p>
+                        <div class="video-meta">
+                            <span>5.2万播放</span>
+                            <span>3200点赞</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">健身</span>
+                            <span class="tag">居家运动</span>
+                            <span class="tag">教程</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片 5 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#2c3e50,#4ca1af);">
+                        <span class="tag-category">✈ VLOG</span>
+                        <div class="play-btn"></div>
+                        <span class="video-duration">5:45</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">西藏旅行VLOG·蓝天圣湖之旅</h3>
+                        <p class="video-desc">记录雪域高原的壮美景观与人文风情，一场洗涤心灵的旅行。</p>
+                        <div class="video-meta">
+                            <span>15.7万播放</span>
+                            <span>9800点赞</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">旅行</span>
+                            <span class="tag">VLOG</span>
+                            <span class="tag">西藏</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片 6 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#e65c00,#f9d423);">
+                        <span class="tag-category">💃 舞蹈</span>
+                        <div class="play-btn"></div>
+                        <span class="video-duration">2:05</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">最新舞蹈挑战·一起来跳吧</h3>
+                        <p class="video-desc">节奏感超强的舞蹈教学，动作简单易学，看完就能跟着跳。</p>
+                        <div class="video-meta">
+                            <span>9.9万播放</span>
+                            <span>8100点赞</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">舞蹈</span>
+                            <span class="tag">挑战</span>
+                            <span class="tag">热门</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 相关资讯 ===== -->
+    <section id="section-news" class="section news-section" aria-label="相关资讯">
+        <div class="container">
+            <div class="section-header">
+                <h2>相关资讯</h2>
+                <p class="section-subtitle">了解短视频行业动态，掌握小视频抖音最新消息</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-date">2026-01-12</div>
+                    <h3 class="news-title">抖音创作者大会宣布全新内容扶持计划</h3>
+                    <p class="news-excerpt">创作者大会公布多项扶持举措，为优质内容提供流量倾斜与创作基金，助力新人快速成长。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-01-08</div>
+                    <h3 class="news-title">短视频行业迎来规范化发展新阶段</h3>
+                    <p class="news-excerpt">行业新规发布，推动短视频平台加强内容审核，促进健康有序的创作生态建设。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2025-12-28</div>
+                    <h3 class="news-title">抖音电商直播开启全新购物体验模式</h3>
+                    <p class="news-excerpt">直播电商再升级，智能选品、实时讲解与沉浸式场景深度整合，让购物更直观。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2025-12-15</div>
+                    <h3 class="news-title">手机拍摄小技巧助你快速出片</h3>
+                    <p class="news-excerpt">资深摄影博主分享实用的手机拍摄参数与构图方法，小白也能随手拍质感大片。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2025-11-30</div>
+                    <h3 class="news-title">抖音用户总数再次刷新纪录</h3>
+                    <p class="news-excerpt">平台日活跃用户突破新高，短视频覆盖人群持续扩大，全民创作热情高涨。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2025-11-18</div>
+                    <h3 class="news-title">平台发布年度短视频内容趋势报告</h3>
+                    <p class="news-excerpt">年度数据报告揭示创作热点与用户偏好，为创作者提供翔实的方向参考。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 常见问题FAQ ===== -->
+    <section id="section-faq" class="section faq-section" aria-label="常见问题">
+        <div class="container">
+            <div class="section-header">
+                <h2>常见问题解答</h2>
+                <p class="section-subtitle">关于小视频抖音平台的真实知识问答</p>
+            </div>
+            <div class="faq-list">
+                <!-- FAQ 1 -->
+                <div class="faq-card active">
+                    <div class="faq-question">
+                        <span class="faq-icon">◈</span>
+                        <span class="faq-q">抖音小视频的推荐算法是如何工作的？</span>
+                        <span class="faq-arrow">▾</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>基于用户行为数据进行个性化推荐，包括观看时长、点赞、评论等</li>
+                            <li>采用多级流量池机制，优质内容从初始流量池逐步升级至大流量池</li>
+                            <li>结合内容标签与用户兴趣画像进行精准匹配</li>
+                            <li>实时热点事件会被优先推荐，时效性内容有额外加权</li>
+                            <li>完播率是核心指标，高完播率内容获得更多曝光机会</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- FAQ 2 -->
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span class="faq-icon">◈</span>
+                        <span class="faq-q">哪些类型的小视频最容易在抖音走红？</span>
+                        <span class="faq-arrow">▾</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>搞笑段子和幽默短剧拥有天然的传播优势</li>
+                            <li>实用教程类内容满足用户求知需求，如美食制作和技能教学</li>
+                            <li>情感共鸣类内容引发转发，如励志故事与暖心瞬间</li>
+                            <li>炫酷特效与视觉震撼型视频极易获得点赞收藏</li>
+                            <li>与热门话题和挑战赛相关的内容更容易被推荐</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span class="faq-icon">◈</span>
+                        <span class="faq-q">抖音小视频和传统视频网站的内容有何不同？</span>
+                        <span class="faq-arrow">▾</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>时长差异明显，抖音以15秒至3分钟短视频为主，传统网站以长视频为主</li>
+                            <li>呈现方式不同，抖音全屏竖屏沉浸式体验，传统网站横屏居多</li>
+                            <li>内容节奏不同，抖音要求前3秒抓住用户注意力</li>
+                            <li>互动机制不同，抖音侧重轻互动，如点赞评论；传统网站侧重弹幕投币</li>
+                            <li>推荐逻辑差异，抖音去中心化推荐，传统网站以用户自主搜索为主</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- FAQ 4 -->
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span class="faq-icon">◈</span>
+                        <span class="faq-q">制作抖音小视频有哪些必备剪辑技巧？</span>
+                        <span class="faq-arrow">▾</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>前3秒设置悬念或亮点，有效提高完播率</li>
+                            <li>合理使用背景音乐卡点，提升视频节奏感</li>
+                            <li>善用转场特效让画面衔接更自然流畅</li>
+                            <li>添加字幕方便静音环境下的用户观看</li>
+                            <li>控制视频时长在15至45秒之间为最佳区间</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- FAQ 5 -->
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span class="faq-icon">◈</span>
+                        <span class="faq-q">如何提高抖音小视频的互动率？</span>
+                        <span class="faq-arrow">▾</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>在视频结尾设置互动提问，引导用户评论区留言</li>
+                            <li>通过争议性话题激发用户的讨论欲望</li>
+                            <li>定期回复评论，与粉丝建立稳定的互动关系</li>
+                            <li>在视频中植入互动元素，如投票或挑战活动</li>
+                            <li>选择用户活跃时间段发布视频，提升即时互动率</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- FAQ 6 -->
+                <div class="faq-card">
+                    <div class="faq-question">
+                        <span class="faq-icon">◈</span>
+                        <span class="faq-q">关于抖音小视频的版权问题如何处理？</span>
+                        <span class="faq-arrow">▾</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>使用音乐需获得授权，推荐使用抖音官方音乐素材库</li>
+                            <li>转载他人视频需注明出处并获得授权许可</li>
+                            <li>原创视频建议添加水印保护自身的合法权益</li>
+                            <li>平台提供一键举报侵权功能，维护创作者权益</li>
+                            <li>商业合作内容需在合同中明确版权归属</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 评论留言 ===== -->
+    <section id="section-comment" class="section comment-section" aria-label="用户评论留言">
+        <div class="container">
+            <div class="section-header">
+                <h2>用户评论</h2>
+                <p class="section-subtitle">来看看大家怎么说，也欢迎留下你的宝贵观点</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="comment-wrapper">
+                <!-- 左侧发布表单 -->
+                <div class="comment-form-card">
+                    <h3 style="font-size:18px;margin-bottom:16px;">发布留言</h3>
+                    <input type="text" placeholder="你的昵称" maxlength="20" aria-label="昵称">
+                    <textarea placeholder="写下你对本站剧集、功能的看法与建议..." aria-label="留言内容"></textarea>
+                    <button class="comment-submit" type="button">↑ 发布留言</button>
+                </div>
+                <!-- 右侧评论列表 -->
+                <div class="comment-list-wrapper" id="comment-list" aria-label="历史评论列表"></div>
+            </div>
+            <div class="comment-load-more">↓ 向下滑动查看更多留言</div>
+        </div>
+    </section>
+    <!-- ===== 页脚版权 ===== -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">小视频抖音</div>
+                <p>本站内容仅供分享与学习使用，如有侵权行为请联系我们删除。</p>
+                <p>© 2026 小视频抖音 · 版权所有</p>
+            </div>
+        </div>
+    </footer>
+    <!-- ===== JSON-LD 结构化数据 ===== -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [{
+                "@type": "FAQPage",
+                "mainEntity": [{
+                    "@type": "Question",
+                    "name": "抖音小视频的推荐算法是如何工作的？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "基于用户行为数据进行个性化推荐，采用多级流量池机制，结合内容标签与兴趣画像精准匹配，实时热点有加权，完播率是核心指标。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "哪些类型的小视频最容易在抖音走红？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "搞笑段子、实用教程、情感共鸣内容、炫酷特效视频和热门话题相关视频最容易走红。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "抖音小视频和传统视频网站的内容有何不同？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "抖音以15秒至3分钟竖屏短视频为主，节奏快、去中心化推荐；传统网站以横屏长视频为主，用户自主搜索为主。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "制作抖音小视频有哪些必备剪辑技巧？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "前3秒设悬念、背景音乐卡点、善用转场特效、添加字幕、控制时长在15-45秒。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "如何提高抖音小视频的互动率？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "结尾设置互动提问、用争议话题激发讨论、定期回复评论、植入投票挑战、选择用户活跃时段发布。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "关于抖音小视频的版权问题如何处理？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "使用音乐需获授权，转载需注明出处，原创加水印，平台提供举报功能，商业合作明确版权归属。"
+                    }
+                }]
+            }, {
+                "@type": "VideoObject",
+                "name": "小视频抖音精选：城市夜景航拍·俯瞰璀璨都市",
+                "description": "用无人机视角看城市，霓虹灯海与星河相映，每一帧都是壁纸级画面。",
+                "thumbnailUrl": "https://example.com/thumb/city-night.jpg",
+                "uploadDate": "2026-01-08",
+                "duration": "PT2M30S",
+                "interactionStatistic": {
+                    "@type": "InteractionCounter",
+                    "interactionType": { "@type": "WatchAction" },
+                    "userInteractionCount": 128000
+                }
+            }, {
+                "@type": "Article",
+                "headline": "抖音创作者大会宣布全新内容扶持计划",
+                "description": "创作者大会公布多项扶持举措，为优质内容提供流量倾斜与创作基金，助力新人快速成长。",
+                "author": {
+                    "@type": "Organization",
+                    "name": "小视频抖音"
+                },
+                "datePublished": "2026-01-12"
+            }]
+        }
+    </script>
+    <!-- ===== 自定义JS ===== -->
+    <script>
+        // ===== 滚动进度条 =====
+        (function() {
+            const progressBar = document.getElementById('scroll-progress');
+            const updateProgress = () => {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                progressBar.style.width = progress + '%';
+            };
+            window.addEventListener('scroll', updateProgress);
+            window.addEventListener('resize', updateProgress);
+            updateProgress();
+        })();
+        // ===== FAQ 手风琴 =====
+        (function() {
+            const faqCards = document.querySelectorAll('.faq-card');
+            faqCards.forEach(card => {
+                const question = card.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    const isActive = card.classList.contains('active');
+                    // 关闭所有
+                    faqCards.forEach(c => c.classList.remove('active'));
+                    // 如果没有激活，则打开当前
+                    if (!isActive) {
+                        card.classList.add('active');
+                    }
+                });
+            });
+        })();
+        // ===== 评论数据生成与渲染 =====
+        (function() {
+            const commentList = document.getElementById('comment-list');
+            const avatars = ['🎬', '🎤', '📷', '🎧', '💃', '🕺', '🎨', '🎯', '🚀', '🌟'];
+            const nicknames = [
+                '追剧小王子', '奶萌丫头', '深夜剪辑师', '爱笑的眼睛', '短视频达人',
+                '清风徐来', '古城拾光', '一只学渣', '桃桃乌龙', '风中的雨',
+                '魔都老张', '迷路的麋鹿', '泡芙小姐', '安静的刺客', '奔跑的蜗牛',
+                '夏日柠檬茶', '云端漫步者', '莫染', '苏苏苏', '听风说雨',
+                '阿杰的日常', '微光倾城', '笑看红尘', '山楂片', '柠檬味气泡水',
+                '北城以北', '旧巷清风', '青稚姑娘', '超级果冻', '蓝胖纸',
+                '萌新小白', '一枚红薯', '半世浮华', '清风不识', '雨中漫步',
+                '小满', '人间清醒', '酷拽大爷', '橘气满满', '沐子酱',
+                '江湖人称老李', '罗布泊的云', '奶茶五分甜', '知白守黑', '一只兔子',
+                '吃瓜观众', '追风少年', '暖阳下的猫', '不营业的宇航员', '今天也要元气满满'
+            ];
+            const comments = [
+                '最近天天刷小视频抖音，刷到根本停不下来，太有意思了！',
+                '这个平台推荐的内容太精准了，都是我喜欢的类型',
+                '画质真的超清，看视频完全是享受',
+                '舞蹈挑战那个视频也太好看了吧，循环了好多遍',
+                '感谢创作分享，让我学到了很多剪辑技巧',
+                '抖音的内容真是越来越丰富了',
+                '流浪猫救助的视频看得我眼泪汪汪',
+                '从B站转过来，感觉这里的内容也很精彩',
+                '希望平台能多出一些创作激励活动',
+                '美食教程太棒了，照着做了几次都很成功',
+                '给视频加载速度点赞，几乎秒开',
+                '健身视频很实用，在家跟着练很有效果',
+                '评论区氛围很好，大家都很友善',
+                '旅行VLOG拍得太美了，种草了西藏！',
+                '字幕自动识别很准确，好评',
+                '这个健身操有点难，但坚持就是胜利',
+                '什么时候能上线4K画质功能呀',
+                '最近更新的视频质量越来越高了',
+                '抖音的BGM都好好听，好多都是热门歌曲',
+                '那个街舞视频太炸了，反复看',
+                '希望增加更多创作者线下交流会',
+                '平台功能越来越完善了，体验很好',
+                '竖屏视频看着就是舒服',
+                '短视频里的城市夜景太美了',
+                '剪辑课程讲得很细致，小白也能听懂',
+                '每次打开都有新鲜内容，算法太厉害了',
+                '视频去水印功能很好用',
+                '抖音上有个手艺人做的雕刻视频，太牛了',
+                '建议增加更多互动小游戏功能',
+                '那个萌宠视频把我看愣了，太可爱了',
+                '评论区的大神也很有趣，脑洞大开',
+                '居家办公必备神器，休息时刷一刷',
+                '希望审核速度再快一些，我发了视频还在等',
+                '拍摄功能越来越强大了，美颜自然不夸张',
+                '抖音的用户素质普遍很高，评论区很和谐',
+                '我在这里学会了好多生活小妙招',
+                '知识类视频越来越多，感觉像在刷百科',
+                '那个变装视频也太酷了，特效拉满',
+                '希望多推荐一些音乐类创作者',
+                '视频模板很好用，一键生成大片',
+                '每次吃饭时刷抖音都特别下饭',
+                '有一个讲历史故事的博主，讲得特别好',
+                '这次版本更新后更好用了',
+                '希望增加夜间模式，保护眼睛',
+                '那个跑步挑战视频太励志了',
+                '我已经推荐给身边的朋友了，都说不错',
+                '刷抖音已经成为每日习惯了',
+                '喜欢这里的氛围，没有太多广告',
+                '希望平台多关注三农创作者',
+                '这个创作者真的用心了，每个视频都很精良'
+            ];
+            const tags = ['热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'];
+            // 生成随机时间（近30天内）
+            const now = new Date();
+            const getRandomTime = () => {
+                const thirtyDaysAgo = new Date(now - 30 * 24 * 60 * 60 * 1000);
+                const timestamp = thirtyDaysAgo.getTime() + Math.random() * (now.getTime() - thirtyDaysAgo.getTime());
+                const date = new Date(timestamp);
+                const pad = (n) => String(n).padStart(2, '0');
+                return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+            };
+            // 构建评论数据
+            const data = [];
+            for (let i = 0; i < 50; i++) {
+                data.push({
+                    nickname: nicknames[i],
+                    avatar: avatars[i % avatars.length],
+                    time: getRandomTime(),
+                    tag: tags[i % tags.length],
+                    text: comments[i],
+                    likes: Math.floor(Math.random() * 1000),
+                    replies: Math.floor(Math.random() * 50)
+                });
+            }
+            // 按时间降序排列
+            data.sort((a, b) => {
+                return new Date(b.time) - new Date(a.time);
+            });
+            // 渲染
+            const fragment = document.createDocumentFragment();
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'comment-card';
+                card.innerHTML = `
+                    <div class="comment-header">
+                        <div class="comment-user">
+                            <div class="comment-avatar">${item.avatar}</div>
+                            <span class="comment-user-name">${item.nickname}</span>
+                        </div>
+                        <div class="comment-time">${item.time}</div>
+                    </div>
+                    <span class="comment-tag">${item.tag}</span>
+                    <p class="comment-text">${item.text}</p>
+                    <div class="comment-actions">
+                        <span class="action-btn">👍 ${item.likes}</span>
+                        <span class="action-btn">💬 ${item.replies}</span>
+                        <span class="action-btn">↗ 回复</span>
+                    </div>
+                `;
+                fragment.appendChild(card);
+            });
+            commentList.appendChild(fragment);
+        })();
+    </script>
+</body>
+</html>
